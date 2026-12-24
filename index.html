@@ -914,9 +914,9 @@
 
       <!-- Paid Kit Upsell -->
       <section class="upsell">
-        <span class="upsell-badge">얼리버드 특가 · 1월 20일까지</span>
-        <h3>맞벌이 공제 몰아주기부터 누락 영수증 15종까지,<br />숫자만 넣으면 끝나는 「2027 연말정산 올인원 킷」</h3>
-        <p>무료 진단기로 놓친 항목을 찾으셨다면, 이제 실제 급여와 지출을 넣어 <strong>가장 환급액이 큰 조합</strong>을 엑셀에서 3분 만에 시뮬레이션하세요.</p>
+        <span class="upsell-badge" id="upsellBadge">얼리버드 38% 할인 · 1월 20일까지</span>
+        <h3 id="upsellHeadline">맞벌이 공제 몰아주기부터 누락 영수증 15종까지,<br />숫자만 넣으면 끝나는 「2027 연말정산 올인원 킷」</h3>
+        <p id="upsellDesc">무료 진단기로 놓친 항목을 찾으셨다면, 이제 실제 급여와 지출을 넣어 <strong>가장 환급액이 큰 조합</strong>을 엑셀에서 3분 만에 시뮬레이션하세요.</p>
         <ul class="upsell-features">
           <li><strong>맞벌이 공제 몰아주기 자동 시뮬레이터(.xlsx):</strong> 부양가족·의료비·교육비·기부금을 남편 vs 아내 누구에게 몰아줄 때 세금이 가장 줄어드는지 자동 비교</li>
           <li><strong>2026년 귀속 개정세법 완벽 반영 계산 시트:</strong> 자녀별 카드한도 상향, 초등 예체능 학원비, 고향사랑 44%, 주말부부 월세 수식 내장</li>
@@ -945,7 +945,7 @@
     // =========================================================
     // [설정] 크티(CTee) 상품 등록 후 아래 URL만 교체하세요!
     // =========================================================
-    const CTEE_PRODUCT_URL = "https://ctee.kr/item/store/137855";
+    const CTEE_PRODUCT_URL = "https://ctee.kr/item/store/137855?utm_source=taxcheck&utm_medium=webtool";
 
     // D-Day 계산 (2026-12-31 기준)
     (function updateDday() {
@@ -1267,6 +1267,24 @@
       renderList("missingDocList", missingDocs, "");
 
       document.getElementById("upsellCta").href = CTEE_PRODUCT_URL;
+
+      // 타깃별 맞춤 업셀 카피 동적 전환 (전환율 개선)
+      const upsellBadge = document.getElementById("upsellBadge");
+      const upsellHeadline = document.getElementById("upsellHeadline");
+      const upsellDesc = document.getElementById("upsellDesc");
+      if (state.household === "dual") {
+        upsellBadge.textContent = "맞벌이 부부 필수 · 얼리버드 38% 할인";
+        upsellHeadline.innerHTML = "맞벌이는 공제 몰아주기만 바꿔도<br />환급액이 20~40만 원씩 차이 납니다";
+        upsellDesc.innerHTML = "무료 진단기에는 없는 <strong>[남편 몰아주기 vs 아내 몰아주기 vs 황금 혼합안] 자동 비교 엑셀 시뮬레이터</strong>로 우리 부부 최적 조합을 3분 만에 확인하세요.";
+      } else if (children > 0 || checks.has("elemAcademy")) {
+        upsellBadge.textContent = "자녀 가구 2026 개정세법 대응 · 38% 할인";
+        upsellHeadline.innerHTML = "초등 예체능 학원비·자녀 카드한도 상향,<br />홈택스 누락 영수증까지 한 번에 챙기세요";
+        upsellDesc.innerHTML = "올해 처음 바뀐 자녀 공제 수식이 전부 들어있는 <strong>자동 계산 엑셀 + 홈택스 미반영 15종 발급 매뉴얼(PDF)</strong>로 환급 누락을 막으세요.";
+      } else {
+        upsellBadge.textContent = "얼리버드 38% 할인 · 1월 20일까지";
+        upsellHeadline.innerHTML = "홈택스 PDF만 내면 놓치는 15종 서류,<br />엑셀 시트 + 체크리스트로 3분 만에 끝내세요";
+        upsellDesc.innerHTML = "실제 급여·카드·연금·월세를 넣으면 <strong>내 환급 시뮬레이션부터 홈택스 누락 영수증 발급처</strong>까지 한눈에 정리됩니다.";
+      }
 
       // Prepare copyable summary text
       lastSummaryText = [
